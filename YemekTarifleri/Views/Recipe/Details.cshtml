@@ -1,0 +1,55 @@
+﻿@model YemekTarifleri.Models.Recipe
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container mt-5 mb-5">
+    <div class="card shadow-lg border-0" style="border-radius: 20px; overflow: hidden;">
+        
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="card-img-top" alt="@Model.Title" style="max-height: 500px; object-fit: cover;">
+        }
+        else
+        {
+            <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 300px; background-color: #f8f9fa;">
+                <i class="bi bi-camera text-muted" style="font-size: 5rem;"></i>
+            </div>
+        }
+
+        <div class="card-body p-5">
+            <div class="text-center mb-5">
+                <span class="badge rounded-pill fs-6 px-3 py-2 mb-3" style="background-color: #D81B60;">
+                    @(Model.Category != null ? Model.Category.Name : "Kategorisiz")
+                </span>
+                <h1 class="display-4 fw-bold" style="color: #333;">@Model.Title</h1>
+                <p class="text-muted fs-5 mt-3">
+                    <i class="bi bi-person-circle" style="color: #D81B60;"></i> @(Model.User != null ? Model.User.Username : "Bilinmeyen Yazar") tarafından eklendi.
+                </p>
+            </div>
+
+            <hr class="mb-5" style="opacity: 0.1;">
+
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="p-4" style="background-color: #fcf8fa; border-radius: 15px; border-left: 5px solid #D81B60; height: 100%;">
+                        <h3 class="fw-bold mb-4"><i class="bi bi-basket2-fill me-2" style="color: #D81B60;"></i>Malzemeler</h3>
+                        <div style="white-space: pre-wrap; font-size: 1.1rem; line-height: 1.7;">@Model.Ingredients</div>
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <h3 class="fw-bold mb-4"><i class="bi bi-journal-text me-2" style="color: #D81B60;"></i>Nasıl Yapılır?</h3>
+                    <div style="white-space: pre-wrap; font-size: 1.15rem; line-height: 1.8; color: #444;">@Model.Instructions</div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-lg px-5" style="border-radius: 30px;">
+                    <i class="bi bi-arrow-left me-2"></i> Ana Sayfaya Dön
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>

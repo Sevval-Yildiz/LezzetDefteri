@@ -1,0 +1,102 @@
+﻿@model YemekTarifleri.Models.Recipe
+@{
+    ViewData["Title"] = "Yeni Tarif Ekle";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0" style="border-top: 5px solid #D81B60;">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-2" style="color: #333;">Yeni Tarif Ekle</h2>
+                    <p class="text-center text-muted mb-4">Mutfağınızın sırlarını lezzet defterine yazın.</p>
+
+                    <div asp-validation-summary="All" class="text-danger mb-3 fw-bold"></div>
+
+                   <form asp-controller="Recipe" asp-action="Create" method="post" enctype="multipart/form-data">
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-tags-fill" style="color: #D81B60;"></i> Kategori
+                            </label>
+                            <select class="form-select form-control-lg" asp-for="CategoryId" required>
+                                <option value="">Lütfen bir kategori seçin...</option>
+                                
+                                @foreach (var item in ViewBag.Categories)
+                                {
+                                    <option value="@item.Id">@item.Name</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-hash" style="color: #D81B60;"></i> Tarif Adı
+                            </label>
+                            <input type="text" class="form-control form-control-lg" asp-for="Title" placeholder="Örn: Zeytinyağlı Yaprak Sarma" required>
+                        </div>
+
+                        <div class="mb-4">
+                         <label class="form-label fw-bold">
+                             <i class="bi bi-camera-fill" style="color: #D81B60;"></i> Tarif Fotoğrafı
+                         </label>
+                         <input type="file" class="form-control form-control-lg" name="imageFile" accept="image/*">
+                         <small class="text-muted">İştah açıcı bir fotoğraf seçin (Zorunlu değil).</small>
+                         <div class="mt-3 text-center" id="previewContainer" style="display: none;">
+                            <p class="text-muted fw-bold mb-2">Seçilen Fotoğraf:</p>
+                            <img id="imagePreview" src="#" alt="Görsel Önizleme" class="img-fluid rounded shadow-sm" style="max-height: 250px; object-fit: cover;" />
+                        </div>
+
+                     </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-basket2-fill" style="color: #D81B60;"></i> Malzemeler
+                            </label>
+                            <textarea class="form-control" asp-for="Ingredients" rows="4" placeholder="- 1 su bardağı pirinç&#10;- 2 adet kuru soğan&#10;Malzemeleri alt alta yazabilirsiniz..." required></textarea>
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-journal-text" style="color: #D81B60;"></i> Hazırlanışı
+                            </label>
+                            <textarea class="form-control" asp-for="Instructions" rows="6" placeholder="Adım 1: Soğanları ince ince doğrayın...&#10;Tarifin adım adım yapılışını anlatın." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn w-100 py-3 fs-5 fw-bold shadow-sm" style="background-color: #D81B60; color: white; border: none;">
+                            <i class="bi bi-check2-circle me-1"></i> Tarifi Kaydet
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Dosya seçme kutusunu (input) dinliyoruz
+        document.querySelector("input[name='imageFile']").addEventListener("change", function(event) {
+            var file = event.target.files[0];
+            var previewContainer = document.getElementById("previewContainer");
+            var imagePreview = document.getElementById("imagePreview");
+
+            // Eğer bir dosya seçildiyse
+            if (file) {
+                var reader = new FileReader(); // JavaScript'in dosya okuma motoru
+                
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result; // Okunan dosyayı img etiketine yansıt
+                    previewContainer.style.display = "block"; // Gizli olan önizleme kutusunu görünür yap
+                }
+                
+                reader.readAsDataURL(file); // Dosyayı okumaya başla
+            } else {
+                // Dosya seçimi iptal edildiyse önizlemeyi tekrar gizle
+                imagePreview.src = "";
+                previewContainer.style.display = "none";
+            }
+        });
+    </script>
+}

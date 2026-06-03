@@ -1,0 +1,46 @@
+﻿@model YemekTarifleri.Models.User
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">Lezzet Defterine Kayıt Ol</h2>
+
+                    @if (ViewBag.ErrorMessage != null)
+                    {
+                        <div class="alert alert-danger text-center">@ViewBag.ErrorMessage</div>
+                    }
+
+                    <form asp-controller="User" asp-action="Register" method="post">
+                    <div asp-validation-summary="All" class="text-danger mb-3 fw-bold"></div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Kullanıcı Adı</label>
+                            <input type="text" class="form-control" asp-for="Username" placeholder="Bir kullanıcı adı belirleyin" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">E-Posta Adresi</label>
+                            <input type="email" class="form-control" asp-for="Email" placeholder="ornek@mail.com" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Şifre</label>
+                            <input type="password" class="form-control" asp-for="PasswordHash" placeholder="Şifrenizi girin" required>
+                        </div>
+
+                        <button type="submit" class="btn w-100 py-2 fs-5 fw-bold" style="background-color: #D81B60; color: white; border: none;">Kayıt Ol</button>
+                    </form>
+                    
+                    <div class="text-center mt-4">
+                        <p>Zaten üye misiniz? <a asp-controller="User" asp-action="Login" class="text-decoration-none fw-bold" style="color: #D81B60;">Hemen Giriş Yapın</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

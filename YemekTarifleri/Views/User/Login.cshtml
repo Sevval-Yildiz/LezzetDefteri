@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">Lezzet Defterine Giriş Yap</h2>
+
+                    @if (ViewBag.ErrorMessage != null)
+                    {
+                        <div class="alert alert-danger text-center">@ViewBag.ErrorMessage</div>
+                    }
+
+                    <form asp-controller="User" asp-action="Login" method="post">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">E-Posta Adresi</label>
+                            <input type="email" name="email" class="form-control" placeholder="ornek@mail.com" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Şifre</label>
+                            <input type="password" name="password" class="form-control" placeholder="Şifrenizi girin" required>
+                        </div>
+
+                        <button type="submit" class="btn w-100 py-2 fs-5 fw-bold" style="background-color: #D81B60; color: white; border: none;">Giriş Yap</button>
+                    </form>
+                    
+                    <div class="text-center mt-4">
+                        <p>Henüz üye değil misiniz? <a asp-controller="User" asp-action="Register" class="text-decoration-none fw-bold" style="color: #D81B60;">Hemen Kayıt Olun</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

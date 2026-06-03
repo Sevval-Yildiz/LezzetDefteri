@@ -1,0 +1,43 @@
+﻿@model YemekTarifleri.Models.Recipe
+@{
+    ViewData["Title"] = "Tarifi Sil";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+                
+                <div class="card-header text-white text-center py-4" style="background-color: #dc3545;">
+                    <i class="bi bi-exclamation-triangle-fill" style="font-size: 3rem;"></i>
+                    <h3 class="mt-2 fw-bold">Tarifi Silmek Üzeresiniz!</h3>
+                </div>
+
+                <div class="card-body p-4 text-center">
+                    <p class="fs-5 text-muted mb-4">
+                        <strong>"@Model.Title"</strong> adlı tarifinizi kalıcı olarak silmek istediğinize emin misiniz? <br /> 
+                        <small class="text-danger">Bu işlem geri alınamaz.</small>
+                    </p>
+
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl" class="img-fluid rounded mb-4 shadow-sm" style="max-height: 200px; object-fit: cover;" alt="@Model.Title" />
+                    }
+
+                    <form asp-action="Delete" method="post" class="d-flex justify-content-center gap-3">
+                        <input type="hidden" asp-for="Id" />
+                        
+                        <a asp-action="MyRecipes" class="btn btn-outline-secondary btn-lg fw-bold px-4" style="border-radius: 30px;">
+                            <i class="bi bi-arrow-left me-1"></i> Vazgeç
+                        </a>
+                        
+                        <button type="submit" class="btn btn-danger btn-lg fw-bold px-4" style="border-radius: 30px;">
+                            <i class="bi bi-trash3-fill me-1"></i> Evet, Kalıcı Olarak Sil
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

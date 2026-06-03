@@ -1,0 +1,86 @@
+﻿@using Microsoft.AspNetCore.Http
+@{
+    // Sistemin not defterine bakıyorum, "Username" diye bir şey var mı?
+    var loggedInUser = Context.Session.GetString("Username");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Lezzet Defteri</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/YemekTarifleri.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+    <ul class="navbar-nav">
+        <li class="nav-item me-2">
+    <a class="nav-link text-dark fw-bold" asp-controller="Home" asp-action="Index">
+        <i class="bi bi-house-door-fill" style="color: #D81B60; font-size: 1.1rem;"></i> Ana Sayfa
+    </a>
+</li>
+    @if (string.IsNullOrEmpty(loggedInUser))
+    {
+        // Eğer kullanıcı giriş yapmamışsa bu butonları gösteriyorum : 
+        <li class="nav-item me-2">
+            <a class="nav-link text-dark fw-bold" asp-controller="User" asp-action="Register">
+                <i class="bi bi-person-plus-fill" style="color: #D81B60; font-size: 1.1rem;"></i> Kayıt Ol
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark fw-bold" asp-controller="User" asp-action="Login">
+                <i class="bi bi-box-arrow-in-right" style="color: #D81B60; font-size: 1.1rem;"></i> Giriş Yap
+            </a>
+        </li>
+    }
+    else
+    {
+        // Eğer kullanıcı giriş yapmışsa bu butonları gösteriyorum : 
+        <li class="nav-item me-3">
+                <span class="nav-link text-dark fw-bold">
+                    <i class="bi bi-person-circle" style="color: #D81B60; font-size: 1.1rem;"></i> Hoş Geldin, @loggedInUser
+                </span>
+            </li>
+        <li class="nav-item">
+                <a class="nav-link text-dark fw-bold" asp-controller="Recipe" asp-action="MyRecipes">
+                    <i class="bi bi-journal-bookmark-fill" style="color: #D81B60;"></i> Benim Tariflerim
+                </a>
+            </li>
+            <li class="nav-item me-3">
+                <a class="nav-link text-dark fw-bold" asp-controller="Recipe" asp-action="Create">
+                    <i class="bi bi-plus-circle-fill" style="color: #D81B60;"></i> Yeni Tarif Ekle
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark fw-bold" asp-controller="User" asp-action="Logout">
+                    <i class="bi bi-box-arrow-right" style="color: #D81B60; font-size: 1.1rem;"></i> Çıkış Yap
+                </a>
+            </li>
+        }
+</ul>
+</div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            <b>Lezzet Defteri © 2026 - Tüm Hakları Saklıdır.</b>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
